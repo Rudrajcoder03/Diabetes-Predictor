@@ -156,51 +156,49 @@ if predict:
     ✔ Maintain healthy BMI
     """)
 
+    else:
 
+     st.success("""
+     🎉 Low Risk
 
-else:
+     ✔ Continue healthy diet
 
-    st.success("""
-    🎉 Low Risk
+     ✔ Stay active
 
-    ✔ Continue healthy diet
+     ✔ Exercise regularly
 
-    ✔ Stay active
+     ✔ Drink enough water
 
-    ✔ Exercise regularly
+     ✔ Maintain weight
+     """)
 
-    ✔ Drink enough water
+     st.balloons()
 
-    ✔ Maintain weight
-    """)
+     st.divider()
 
-    st.balloons()
+     st.subheader("🧾 Patient Summary")
 
-st.divider()
-
-st.subheader("🧾 Patient Summary")
-
-summary={
-    "Pregnancies":pregnancies,
-    "Glucose":glucose,
-    "Blood Pressure":blood_pressure,
-    "Skin Thickness":skin,
-    "Insulin":insulin,
-    "BMI":bmi,
-    "Pedigree":pedigree,
-    "Age":age
+     summary={
+     "Pregnancies":pregnancies,
+     "Glucose":glucose,
+     "Blood Pressure":blood_pressure,
+     "Skin Thickness":skin,
+     "Insulin":insulin,
+     "BMI":bmi,
+     "Pedigree":pedigree,
+     "Age":age
 }
 
-st.table(summary)
+     st.table(summary)
 
-pdf_file = generate_report(
+     pdf_file = generate_report(
         summary,
         prediction,
         probability
-    )
+     )
 
 # Download Button
-with open(pdf_file, "rb") as file:
+    with open(pdf_file, "rb") as file:
         st.download_button(
             label="📄 Download Medical Report",
             data=file,
