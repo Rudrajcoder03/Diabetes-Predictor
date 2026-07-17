@@ -117,61 +117,62 @@ if predict:
     st.metric(
     "Risk Probability",
     f"{probability*100:.2f}%"
-)
+   )
 
-st.write("")
+    st.write("")
 
-left,right=st.columns(2)
+    left,right=st.columns(2)
 
-with left:
+    with left:
 
-    st.plotly_chart(
+     st.plotly_chart(
         create_gauge(probability),
         use_container_width=True
     )
 
-with right:
+    with right:
 
-    st.plotly_chart(
+     st.plotly_chart(
         probability_chart(probability),
         use_container_width=True
     )
 
-st.divider()
+    st.divider()
 
-st.subheader("💡 Personalized Recommendations")
+    st.subheader("💡 Personalized Recommendations")
 
-if prediction==1:
+    if prediction==1:
+     st.error("""
+    ⚠ High Risk
 
-    st.error("""
-⚠ High Risk
+    ✔ Reduce sugar intake
 
-✔ Reduce sugar intake
+    ✔ Daily exercise
 
-✔ Daily exercise
+    ✔ Consult a doctor
 
-✔ Consult a doctor
+    ✔ Monitor glucose regularly
 
-✔ Monitor glucose regularly
+    ✔ Maintain healthy BMI
+    """)
 
-✔ Maintain healthy BMI
-""")
+
 
 else:
 
     st.success("""
-🎉 Low Risk
+    🎉 Low Risk
 
-✔ Continue healthy diet
+    ✔ Continue healthy diet
 
-✔ Stay active
+    ✔ Stay active
 
-✔ Exercise regularly
+    ✔ Exercise regularly
 
-✔ Drink enough water
+    ✔ Drink enough water
 
-✔ Maintain weight
-""")
+    ✔ Maintain weight
+    """)
 
     st.balloons()
 
@@ -207,4 +208,5 @@ with open(pdf_file, "rb") as file:
             mime="application/pdf",
             use_container_width=True
         )
+
 
