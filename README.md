@@ -119,10 +119,14 @@ streamlit run app.py
 
 > Add screenshots of the following pages after deployment:
 
-- 🏠 Home Dashboard
-- 🔍 Prediction Page
-- 📊 Analytics Dashboard
-- 📄 PDF Report
+- 🏠 Home Dashboard -
+- ![Home Dashboard](Dashboard.png)
+- 🔍 Prediction Page -
+- ![Prediction Page](Prediction.png)
+- 📊 Analytics Dashboard -
+- ![Analytics Dashboard](Analytics.png)
+- 📄 PDF Report -
+- ![PDF Report](Report.png)
 
 ---
 
